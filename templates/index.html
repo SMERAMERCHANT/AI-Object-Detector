@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Object Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AI Object Detector</h1>
+
+        <form action="/detect" method="POST" enctype="multipart/form-data">
+            <input type="file" name="image" accept="image/*" required>
+            <br><br>
+            <button type="submit">Detect Objects</button>
+        </form>
+
+        {% if result_image %}
+
+            <h2>Detected Image</h2>
+
+            <img src="{{ url_for('static', filename=result_image) }}" width="500">
+
+            <h2>Detected Objects</h2>
+
+            <ul>
+                {% for object in objects %}
+                    <li>{{ object }}</li>
+                {% endfor %}
+            </ul>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
